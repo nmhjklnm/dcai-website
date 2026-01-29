@@ -1,0 +1,1660 @@
+<html lang="zh-CN" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于自然语言交互的大模型数据准备系统 | 北京中关村学院</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;500;600;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', 'EB Garamond', 'Crimson Text', serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f8f7f4 0%, #ebe8e1 100%);
+            position: relative;
+        }
+
+        /* 学术装饰元素 */
+        .academic-ornament {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 1;
+        }
+
+        /* 粒子背景 */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139,92,46,0.4) 0%, transparent 70%);
+            animation: float-particle 20s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            25% { transform: translate(100px, -100px) scale(1.2); opacity: 0.5; }
+            50% { transform: translate(-50px, -150px) scale(0.8); opacity: 0.2; }
+            75% { transform: translate(-150px, 50px) scale(1.1); opacity: 0.4; }
+        }
+
+        /* 渐变背景动画 */
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .animated-gradient {
+            background: linear-gradient(270deg, #f8f7f4, #ebe8e1, #e8e3d8, #f8f7f4);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+
+        /* 页面加载动画 - 标题逐字淡入 */
+        @keyframes char-fade-in {
+            from { opacity: 0; transform: translateY(20px) rotateX(-90deg); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); }
+        }
+
+        .char-animate {
+            display: inline-block;
+            opacity: 0;
+            animation: char-fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 卡片飞入动画 */
+        @keyframes card-fly-in-left {
+            from { opacity: 0; transform: translateX(-100px) rotateY(-15deg); }
+            to { opacity: 1; transform: translateX(0) rotateY(0); }
+        }
+
+        @keyframes card-fly-in-right {
+            from { opacity: 0; transform: translateX(100px) rotateY(15deg); }
+            to { opacity: 1; transform: translateX(0) rotateY(0); }
+        }
+
+        @keyframes card-fly-in-up {
+            from { opacity: 0; transform: translateY(80px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .fly-in-left { animation: card-fly-in-left 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .fly-in-right { animation: card-fly-in-right 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .fly-in-up { animation: card-fly-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* 滚动触发动画 */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 视差滚动 */
+        .parallax {
+            transition: transform 0.1s ease-out;
+        }
+
+        /* 人物卡片无限滚动 */
+        @keyframes infinite-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .infinite-scroll-container {
+            display: flex;
+            animation: infinite-scroll 40s linear infinite;
+            will-change: transform;
+        }
+
+        .infinite-scroll-container:hover {
+            animation-play-state: paused;
+        }
+
+        /* 论文垂直无限滚动 */
+        @keyframes infinite-scroll-vertical {
+            from { transform: translateY(0); }
+            to { transform: translateY(-50%); }
+        }
+
+        .papers-scroll-container {
+            display: flex;
+            flex-direction: column;
+            animation: infinite-scroll-vertical 30s linear infinite;
+            will-change: transform;
+        }
+
+        .papers-scroll-container:hover {
+            animation-play-state: paused;
+        }
+
+        .papers-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        /* 3D卡片翻转 */
+        .flip-card {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* 鼠标跟随光标 */
+        .cursor-glow {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(139,92,46,0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out, opacity 0.3s;
+            opacity: 0;
+        }
+
+        .cursor-glow-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: rgba(139,92,46,0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s ease-out;
+        }
+
+        /* 点击涟漪动画 */
+        @keyframes ripple {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(139,92,46,0.3);
+            width: 100px;
+            height: 100px;
+            pointer-events: none;
+            animation: ripple 0.8s ease-out;
+        }
+
+        /* 磁吸效果 */
+        .magnetic {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .magnetic:hover {
+            transform: scale(1.05);
+        }
+
+        /* 文字渐变动画 */
+        .text-gradient-animate {
+            background: linear-gradient(90deg, #8b5c2e 0%, #d4a574 25%, #8b5c2e 50%, #d4a574 75%, #8b5c2e 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* 学术引用装饰 */
+        .citation-mark {
+            position: relative;
+        }
+
+        .citation-mark::before {
+            content: '"';
+            position: absolute;
+            left: -30px;
+            top: -10px;
+            font-size: 4rem;
+            color: rgba(139,92,46,0.1);
+            font-family: 'EB Garamond', serif;
+            line-height: 1;
+        }
+
+        /* 毛玻璃效果 */
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(139,92,46,0.1);
+            box-shadow: 0 8px 32px rgba(139,92,46,0.1);
+        }
+
+        .glass-morphism-dark {
+            background: rgba(59, 47, 36, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(212,165,116,0.2);
+        }
+
+        /* SVG路径动画 */
+        @keyframes draw-line {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .svg-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw-line 2s ease-out forwards;
+        }
+
+        /* 数字滚动计数器 */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 不规则网格布局 */
+        .irregular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            grid-auto-flow: dense;
+        }
+
+        .irregular-grid > *:nth-child(3n) {
+            transform: rotate(-1deg);
+        }
+
+        .irregular-grid > *:nth-child(3n+1) {
+            transform: rotate(1deg);
+        }
+
+        .irregular-grid > *:nth-child(3n+2) {
+            transform: translateY(10px);
+        }
+
+        /* 学术标签样式 */
+        .academic-badge {
+            font-family: 'EB Garamond', serif;
+            font-style: italic;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(139,92,46,0.3);
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,247,244,0.9) 100%);
+            box-shadow: 0 2px 8px rgba(139,92,46,0.1);
+        }
+
+        /* 进度指示器 */
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5c2e, #d4a574);
+            z-index: 9999;
+            transform-origin: left;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8f7f4; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #8b5c2e, #d4a574);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #8b5c2e; }
+
+        /* 延迟动画 */
+        .delay-100 { animation-delay: 0.1s; transition-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; transition-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; transition-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; transition-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; transition-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; transition-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; transition-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; transition-delay: 0.8s; }
+
+        /* 悬停发光效果 */
+        .hover-glow {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .hover-glow::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #8b5c2e, #d4a574, #8b5c2e);
+            border-radius: inherit;
+            opacity: 0;
+            z-index: -1;
+            filter: blur(10px);
+            transition: opacity 0.3s ease;
+        }
+
+        .hover-glow:hover::after {
+            opacity: 0.5;
+        }
+
+        /* ========== 核心架构卡片增强动效 ========== */
+
+        /* 1. 功能点脉冲发光动画 */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 8px rgba(251,191,36,0.4), 0 0 16px rgba(251,191,36,0.2);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 16px rgba(251,191,36,0.8), 0 0 32px rgba(251,191,36,0.4);
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes pulse-glow-emerald {
+            0%, 100% {
+                box-shadow: 0 0 8px rgba(52,211,153,0.4), 0 0 16px rgba(52,211,153,0.2);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 16px rgba(52,211,153,0.8), 0 0 32px rgba(52,211,153,0.4);
+                transform: scale(1.2);
+            }
+        }
+
+        .pulse-dot-amber {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .pulse-dot-emerald {
+            animation: pulse-glow-emerald 2s ease-in-out infinite;
+        }
+
+        /* 2. 流动边框光效 (Stripe风格) */
+        @keyframes border-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .flowing-border {
+            position: relative;
+            z-index: 1;
+        }
+
+        .flowing-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(90deg,
+                rgba(251,191,36,0.1),
+                rgba(251,191,36,0.6),
+                rgba(212,165,116,0.8),
+                rgba(251,191,36,0.6),
+                rgba(251,191,36,0.1)
+            );
+            background-size: 300% 100%;
+            border-radius: inherit;
+            z-index: -1;
+            animation: border-flow 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .flowing-border:hover::before {
+            opacity: 1;
+        }
+
+        .flowing-border-emerald::before {
+            background: linear-gradient(90deg,
+                rgba(52,211,153,0.1),
+                rgba(52,211,153,0.6),
+                rgba(110,231,183,0.8),
+                rgba(52,211,153,0.6),
+                rgba(52,211,153,0.1)
+            );
+            background-size: 300% 100%;
+            animation: border-flow 4s linear infinite;
+        }
+
+        /* 3. 图标持续浮动动画 */
+        @keyframes float-rotate {
+            0%, 100% {
+                transform: rotate(12deg) translateY(0) scale(1);
+                opacity: 0.1;
+            }
+            25% {
+                transform: rotate(15deg) translateY(-8px) scale(1.05);
+                opacity: 0.15;
+            }
+            50% {
+                transform: rotate(18deg) translateY(-4px) scale(1.08);
+                opacity: 0.2;
+            }
+            75% {
+                transform: rotate(14deg) translateY(-10px) scale(1.03);
+                opacity: 0.12;
+            }
+        }
+
+        @keyframes float-rotate-reverse {
+            0%, 100% {
+                transform: rotate(-12deg) translateY(0) scale(1);
+                opacity: 0.1;
+            }
+            25% {
+                transform: rotate(-15deg) translateY(-10px) scale(1.05);
+                opacity: 0.15;
+            }
+            50% {
+                transform: rotate(-18deg) translateY(-6px) scale(1.1);
+                opacity: 0.2;
+            }
+            75% {
+                transform: rotate(-14deg) translateY(-8px) scale(1.03);
+                opacity: 0.12;
+            }
+        }
+
+        .icon-float {
+            animation: float-rotate 6s ease-in-out infinite;
+        }
+
+        .icon-float-reverse {
+            animation: float-rotate-reverse 6s ease-in-out infinite;
+        }
+
+        /* 4. 数字弹跳计数动画 */
+        @keyframes bounce-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.2); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes number-glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(251,191,36,0.3); }
+            50% { text-shadow: 0 0 25px rgba(251,191,36,0.6), 0 0 40px rgba(251,191,36,0.3); }
+        }
+
+        .counter-bounce {
+            animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        .counter-glow {
+            animation: number-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes number-glow-emerald {
+            0%, 100% { text-shadow: 0 0 10px rgba(52,211,153,0.3); }
+            50% { text-shadow: 0 0 25px rgba(52,211,153,0.6), 0 0 40px rgba(52,211,153,0.3); }
+        }
+
+        .counter-glow-emerald {
+            animation: number-glow-emerald 2s ease-in-out infinite;
+        }
+
+        /* 5. 列表项交错淡入动画 */
+        @keyframes stagger-fade-in {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .stagger-item {
+            opacity: 0;
+            animation: stagger-fade-in 0.6s ease-out forwards;
+        }
+
+        .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-item:nth-child(2) { animation-delay: 0.25s; }
+        .stagger-item:nth-child(3) { animation-delay: 0.4s; }
+        .stagger-item:nth-child(4) { animation-delay: 0.55s; }
+
+        /* 6. 数据流粒子动画 */
+        @keyframes data-particle-flow {
+            0% {
+                transform: translateY(100%) translateX(-50%);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100%) translateX(50%);
+                opacity: 0;
+            }
+        }
+
+        .data-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(251,191,36,0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: data-particle-flow 3s linear infinite;
+        }
+
+        .data-particle:nth-child(1) { left: 20%; animation-delay: 0s; }
+        .data-particle:nth-child(2) { left: 40%; animation-delay: 0.5s; }
+        .data-particle:nth-child(3) { left: 60%; animation-delay: 1s; }
+        .data-particle:nth-child(4) { left: 80%; animation-delay: 1.5s; }
+
+        /* 7. 神经网络连接线动画 */
+        @keyframes neural-pulse {
+            0%, 100% {
+                stroke-dashoffset: 100;
+                opacity: 0.2;
+            }
+            50% {
+                stroke-dashoffset: 0;
+                opacity: 0.6;
+            }
+        }
+
+        .neural-line {
+            stroke-dasharray: 10 5;
+            animation: neural-pulse 2s ease-in-out infinite;
+        }
+
+        /* 8. 背景网格呼吸动画 */
+        @keyframes grid-breathe {
+            0%, 100% { opacity: 0.08; }
+            50% { opacity: 0.15; }
+        }
+
+        .breathing-grid {
+            animation: grid-breathe 4s ease-in-out infinite;
+        }
+
+        /* ========== 工程鸿沟卡片动效 ========== */
+
+        /* 浅色卡片流动边框 */
+        .flowing-border-light {
+            position: relative;
+            z-index: 1;
+        }
+
+        .flowing-border-light::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(90deg,
+                rgba(139,92,46,0.05),
+                rgba(139,92,46,0.3),
+                rgba(212,165,116,0.4),
+                rgba(139,92,46,0.3),
+                rgba(139,92,46,0.05)
+            );
+            background-size: 300% 100%;
+            border-radius: inherit;
+            z-index: -1;
+            animation: border-flow 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .flowing-border-light:hover::before {
+            opacity: 1;
+        }
+
+        /* 浅色脉冲点 */
+        @keyframes pulse-glow-light {
+            0%, 100% {
+                box-shadow: 0 0 6px rgba(139,92,46,0.3), 0 0 12px rgba(139,92,46,0.15);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 12px rgba(139,92,46,0.5), 0 0 24px rgba(139,92,46,0.25);
+                transform: scale(1.3);
+            }
+        }
+
+        .pulse-dot-amber-light {
+            animation: pulse-glow-light 2.5s ease-in-out infinite;
+        }
+
+        /* 解决方案卡片特殊边框 */
+        .flowing-border-solution {
+            position: relative;
+            z-index: 1;
+        }
+
+        .flowing-border-solution::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(90deg,
+                rgba(251,191,36,0.1),
+                rgba(251,191,36,0.5),
+                rgba(252,211,77,0.7),
+                rgba(251,191,36,0.5),
+                rgba(251,191,36,0.1)
+            );
+            background-size: 300% 100%;
+            border-radius: inherit;
+            z-index: -1;
+            animation: border-flow 3s linear infinite;
+            opacity: 0.3;
+            transition: opacity 0.5s ease;
+        }
+
+        .flowing-border-solution:hover::before {
+            opacity: 1;
+        }
+
+        /* 解决方案脉冲点 */
+        @keyframes pulse-solution {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(251,191,36,0.4), 0 0 20px rgba(251,191,36,0.2);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(251,191,36,0.7), 0 0 40px rgba(251,191,36,0.4);
+                transform: scale(1.4);
+            }
+        }
+
+        .pulse-dot-solution {
+            animation: pulse-solution 2s ease-in-out infinite;
+        }
+
+        /* 图标脉冲动画 */
+        @keyframes icon-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .icon-pulse {
+            animation: icon-pulse 3s ease-in-out infinite;
+        }
+
+        /* 灯泡发光动画 */
+        @keyframes icon-glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 3px rgba(139,92,46,0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 8px rgba(251,191,36,0.6));
+            }
+        }
+
+        .icon-glow {
+            animation: icon-glow 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="animated-gradient text-zinc-900 selection:bg-amber-900 selection:text-white relative">
+
+    <!-- 自定义光标 -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+    <div class="cursor-glow-trail" id="cursor-trail"></div>
+
+    <!-- 进度指示器 -->
+    <div class="progress-indicator" id="progress-bar"></div>
+
+    <!-- 粒子背景 -->
+    <div id="particles-container" style="position: fixed; inset: 0; pointer-events: none; z-index: 0;"></div>
+
+    <!-- 学术装饰 -->
+    <div class="academic-ornament" style="top: 10%; left: 5%; font-size: 200px; opacity: 0.02;">§</div>
+    <div class="academic-ornament" style="top: 60%; right: 8%; font-size: 150px; opacity: 0.02;">¶</div>
+    <div class="academic-ornament" style="bottom: 20%; left: 10%; font-size: 180px; opacity: 0.02;">†</div>
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 inset-x-0 z-50 py-6" style="opacity: 0; animation: card-fly-in-up 1s ease-out 0.2s forwards;">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="glass-morphism rounded-full px-8 py-4 flex items-center justify-between shadow-lg hover-glow">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-amber-900 to-amber-700 text-white rounded-lg flex items-center justify-center font-bold text-xs tracking-tight group-hover:rotate-12 transition-transform duration-500 shadow-md">
+                        DCAI
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold tracking-tight text-amber-900">大模型数据准备系统</span>
+                        <span class="text-xs text-amber-700 font-light">LLM Data Preparation</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-amber-900">
+                    <a href="#dilemma" class="hover:text-amber-700 transition-colors relative group">
+                        <span>研究困境</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-900 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#core" class="hover:text-amber-700 transition-colors relative group">
+                        <span>核心架构</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-900 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#achievements" class="hover:text-amber-700 transition-colors relative group">
+                        <span>成果荣誉</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-900 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#team" class="hover:text-amber-700 transition-colors relative group">
+                        <span>研究团队</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-900 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                </div>
+
+                <a href="#join" class="magnetic flex items-center gap-2 px-6 py-2 bg-amber-900 text-white text-sm font-medium rounded-full hover:bg-amber-800 transition-all duration-300 shadow-md hover:shadow-xl">
+                    <span>加入我们</span>
+                    <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <header class="relative pt-48 pb-32 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <!-- 学术标识 -->
+            <div class="text-center mb-12" style="opacity: 0; animation: card-fly-in-up 1s ease-out 0.4s forwards;">
+                <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full academic-badge mb-6">
+                    <iconify-icon icon="solar:book-bookmark-linear" class="text-amber-900"></iconify-icon>
+                    <span class="text-sm text-amber-900">北京中关村学院 · 项目制培养</span>
+                    <span class="w-1 h-1 rounded-full bg-amber-900"></span>
+                    <span class="text-sm text-amber-700">2025年10月启动</span>
+                </div>
+            </div>
+
+            <!-- 主标题 - 逐字动画 -->
+            <h1 class="text-center mb-12">
+                <div class="text-6xl md:text-8xl font-bold tracking-tight text-amber-950 mb-4 leading-tight" id="main-title" style="font-family: 'Noto Serif SC', serif;">
+                    <!-- 将通过JS逐字添加 -->
+                </div>
+                <div class="text-3xl md:text-5xl font-light text-gradient-animate mt-6" id="sub-title" style="font-family: 'EB Garamond', serif;">
+                    <!-- 将通过JS逐字添加 -->
+                </div>
+            </h1>
+
+            <!-- 描述 -->
+            <p class="text-center text-xl text-amber-800 max-w-3xl mx-auto mb-16 leading-relaxed citation-mark" style="opacity: 0; animation: card-fly-in-up 1s ease-out 1s forwards; font-family: 'Crimson Text', serif;">
+                通过自然语言交互实现从数据获取、数据治理到模型训练的一体化大模型数据准备，让研究者无需专业编程即可完成数据全生命周期任务。
+            </p>
+
+            <!-- 行动按钮 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-20" style="opacity: 0; animation: card-fly-in-up 1s ease-out 1.2s forwards;">
+                <a href="#core" class="magnetic px-8 py-4 bg-amber-900 text-white text-lg font-medium rounded-full hover:bg-amber-800 transition-all duration-300 shadow-xl hover:shadow-2xl flex items-center gap-3">
+                    <iconify-icon icon="solar:stars-minimalistic-linear" width="24"></iconify-icon>
+                    <span>探索系统架构</span>
+                </a>
+                <a href="#team" class="magnetic px-8 py-4 glass-morphism text-amber-900 text-lg font-medium rounded-full hover:shadow-xl transition-all duration-300 flex items-center gap-3">
+                    <iconify-icon icon="solar:users-group-rounded-linear" width="24"></iconify-icon>
+                    <span>研究团队介绍</span>
+                </a>
+            </div>
+
+            <!-- 视觉展示 -->
+            <div class="relative" style="opacity: 0; animation: card-fly-in-up 1s ease-out 1.4s forwards;">
+                <div class="glass-morphism rounded-3xl p-12 shadow-2xl relative overflow-hidden group">
+                    <!-- 装饰线条 -->
+                    <svg class="absolute inset-0 w-full h-full opacity-10" style="pointer-events: none;">
+                        <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#8b5c2e" stroke-width="1" class="svg-line" style="animation-delay: 0.5s;"/>
+                        <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#8b5c2e" stroke-width="1" class="svg-line" style="animation-delay: 0.7s;"/>
+                        <circle cx="50%" cy="50%" r="30%" fill="none" stroke="#8b5c2e" stroke-width="1" class="svg-line" style="animation-delay: 0.9s;"/>
+                    </svg>
+
+                    <!-- 中心内容 -->
+                    <div class="relative z-10 text-center">
+                        <div class="inline-flex items-center gap-4 px-6 py-3 rounded-xl glass-morphism shadow-lg mb-6">
+                            <iconify-icon icon="solar:chat-round-line-linear" class="text-amber-900 text-2xl"></iconify-icon>
+                            <span class="text-lg text-amber-900 font-mono" id="typewriter-demo"></span>
+                            <span class="animate-pulse text-amber-900">|</span>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-8 my-8">
+                            <div class="w-16 h-0.5 bg-gradient-to-r from-transparent to-amber-900"></div>
+                            <iconify-icon icon="solar:arrow-down-linear" class="text-amber-900 text-3xl animate-bounce"></iconify-icon>
+                            <div class="w-16 h-0.5 bg-gradient-to-l from-transparent to-amber-900"></div>
+                        </div>
+
+                        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-amber-900 to-amber-700 text-white shadow-2xl group-hover:scale-110 transition-transform duration-500">
+                            <iconify-icon icon="solar:magic-stick-3-linear" width="32" class="group-hover:rotate-12 transition-transform"></iconify-icon>
+                        </div>
+
+                        <p class="mt-6 text-sm text-amber-800 font-light">自然语言驱动的数据工程系统</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 研究困境 -->
+    <section id="dilemma" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal-on-scroll">
+                <span class="text-sm text-amber-700 font-light tracking-widest uppercase mb-4 block" style="font-family: 'EB Garamond', serif; font-style: italic;">Research Challenges</span>
+                <h2 class="text-5xl font-bold tracking-tight text-amber-950 mb-6" style="font-family: 'Noto Serif SC', serif;">工程鸿沟</h2>
+                <p class="text-xl text-amber-800 max-w-2xl mx-auto font-light">传统数据流水线在大语言模型时代面临的核心挑战</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- 时间线中轴 - 只到问题3 -->
+                <div class="absolute left-8 md:left-1/2 top-0 h-[calc(100%-180px)] w-0.5 bg-gradient-to-b from-amber-300 via-amber-500 to-amber-400 md:-translate-x-1/2"></div>
+
+                <!-- 问题1 -->
+                <div class="reveal-on-scroll relative flex items-start gap-8 mb-16 md:mb-20">
+                    <div class="hidden md:block md:w-1/2 md:text-right md:pr-12">
+                        <span class="text-8xl font-bold text-amber-200/30">01</span>
+                    </div>
+                    <!-- 节点 -->
+                    <div class="absolute left-8 md:left-1/2 w-5 h-5 bg-amber-500 rounded-full border-4 border-amber-100 -translate-x-1/2 mt-2 pulse-dot-amber-light z-10"></div>
+                    <div class="pl-16 md:pl-0 md:w-1/2 md:pl-12">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-amber-900 to-amber-700 rounded-xl flex items-center justify-center shadow-lg">
+                                <iconify-icon icon="solar:code-file-linear" width="24" class="text-white"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-bold text-amber-950" style="font-family: 'Noto Serif SC', serif;">高门槛与高成本</h3>
+                        </div>
+                        <p class="text-base text-amber-800 leading-relaxed font-light">
+                            现有数据准备流程依赖人工脚本与工程手段，难以将用户模糊的自然语言需求精准映射为可执行的数据操作。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 问题2 -->
+                <div class="reveal-on-scroll delay-200 relative flex items-start gap-8 mb-16 md:mb-20 md:flex-row-reverse">
+                    <div class="hidden md:block md:w-1/2 md:text-left md:pl-12">
+                        <span class="text-8xl font-bold text-amber-200/30">02</span>
+                    </div>
+                    <!-- 节点 -->
+                    <div class="absolute left-8 md:left-1/2 w-5 h-5 bg-amber-600 rounded-full border-4 border-amber-100 -translate-x-1/2 mt-2 pulse-dot-amber-light z-10" style="animation-delay: 0.3s;"></div>
+                    <div class="pl-16 md:pl-0 md:w-1/2 md:pr-12 md:text-right">
+                        <div class="flex items-center gap-3 mb-3 md:flex-row-reverse">
+                            <div class="w-12 h-12 bg-gradient-to-br from-amber-800 to-amber-600 rounded-xl flex items-center justify-center shadow-lg">
+                                <iconify-icon icon="solar:tuning-square-2-linear" width="24" class="text-white"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-bold text-amber-950" style="font-family: 'Noto Serif SC', serif;">生态碎片化</h3>
+                        </div>
+                        <p class="text-base text-amber-800 leading-relaxed font-light">
+                            各类数据处理算子、算法及模型封装分散在不同系统与语言中，缺乏统一语义描述与调度机制。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 问题3 -->
+                <div class="reveal-on-scroll delay-300 relative flex items-start gap-8 mb-16 md:mb-20">
+                    <div class="hidden md:block md:w-1/2 md:text-right md:pr-12">
+                        <span class="text-8xl font-bold text-amber-200/30">03</span>
+                    </div>
+                    <!-- 节点 -->
+                    <div class="absolute left-8 md:left-1/2 w-5 h-5 bg-amber-700 rounded-full border-4 border-amber-100 -translate-x-1/2 mt-2 pulse-dot-amber-light z-10" style="animation-delay: 0.6s;"></div>
+                    <div class="pl-16 md:pl-0 md:w-1/2 md:pl-12">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-500 rounded-xl flex items-center justify-center shadow-lg">
+                                <iconify-icon icon="solar:clock-circle-linear" width="24" class="text-white"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-bold text-amber-950" style="font-family: 'Noto Serif SC', serif;">低效率</h3>
+                        </div>
+                        <p class="text-base text-amber-800 leading-relaxed font-light">
+                            数据工程各环节由不同工具和平台分割，导致分析周期长、成本高，严重制约大模型的快速迭代。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 解决方案 -->
+                <div class="reveal-on-scroll delay-400 flex flex-col items-center pt-4">
+                    <div class="text-center">
+                        <div class="inline-flex items-center gap-3 px-6 py-3 bg-amber-900 rounded-full mb-4 shadow-lg">
+                            <iconify-icon icon="solar:lightbulb-bolt-linear" width="24" class="text-amber-300 icon-glow"></iconify-icon>
+                            <h3 class="text-lg font-bold text-white" style="font-family: 'Noto Serif SC', serif;">创新解决方案</h3>
+                        </div>
+                        <p class="text-base text-amber-800 leading-relaxed font-light max-w-xl mx-auto">
+                            构建统一系统，通过模型可调用流水线机制让智能代理直接调用数据获取和治理算子，实现"生成—执行—反思—修正"的闭环自优化。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心架构 -->
+    <section id="core" class="py-32 bg-gradient-to-br from-amber-950 to-amber-900 text-white relative overflow-hidden">
+        <!-- 装饰网格 - 呼吸动画 -->
+        <div class="absolute inset-0 breathing-grid" style="background-image: radial-gradient(circle, #d4a574 1px, transparent 1px); background-size: 50px 50px;"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 reveal-on-scroll">
+                <span class="text-sm text-amber-400 font-light tracking-widest uppercase mb-4 block" style="font-family: 'EB Garamond', serif; font-style: italic;">System Architecture</span>
+                <h2 class="text-5xl font-bold tracking-tight text-white mb-6" style="font-family: 'Noto Serif SC', serif;">核心人工智能引擎</h2>
+                <div class="flex flex-wrap justify-center gap-3 mt-8">
+                    <span class="px-4 py-2 text-sm rounded-full bg-white/10 border border-amber-400/30 text-amber-200 backdrop-blur-sm">DataFlow 数据治理</span>
+                    <span class="px-4 py-2 text-sm rounded-full bg-white/10 border border-amber-400/30 text-amber-200 backdrop-blur-sm">DataFlex 交互训练</span>
+                    <span class="px-4 py-2 text-sm rounded-full bg-white/10 border border-amber-400/30 text-amber-200 backdrop-blur-sm">模型可调用流水线</span>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- DataFlow 模块 -->
+                <div class="reveal-on-scroll fly-in-left glass-morphism-dark rounded-3xl p-12 relative group hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 flowing-border">
+                    <!-- 数据流粒子效果 -->
+                    <div class="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
+                        <div class="data-particle"></div>
+                        <div class="data-particle"></div>
+                        <div class="data-particle"></div>
+                        <div class="data-particle"></div>
+                    </div>
+
+                    <div class="absolute top-0 right-0 p-12">
+                        <iconify-icon icon="solar:database-linear" width="150" class="text-amber-400 icon-float"></iconify-icon>
+                    </div>
+
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-amber-300 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500">
+                                <iconify-icon icon="solar:database-linear" width="32" class="text-amber-950"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl font-bold tracking-tight text-white" style="font-family: 'Noto Serif SC', serif;">数据流动</h3>
+                                <p class="text-amber-300 text-sm font-light">DataFlow Module</p>
+                            </div>
+                        </div>
+
+                        <p class="text-amber-200 text-base mb-8 font-light leading-relaxed">自主获取与智能治理系统</p>
+
+                        <div class="space-y-6" id="dataflow-features">
+                            <div class="flex gap-4 items-start stagger-item">
+                                <div class="mt-1 w-8 h-8 rounded-full bg-amber-400/20 border border-amber-400/30 flex items-center justify-center shrink-0">
+                                    <div class="w-2 h-2 rounded-full bg-amber-400 pulse-dot-amber"></div>
+                                </div>
+                                <div>
+                                    <div class="text-base font-semibold text-white mb-1">层次化架构设计</div>
+                                    <div class="text-sm text-amber-300 leading-relaxed font-light">流水线-算子-提示词三层管理结构，实现模块化与可扩展性。</div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 items-start stagger-item">
+                                <div class="mt-1 w-8 h-8 rounded-full bg-amber-400/20 border border-amber-400/30 flex items-center justify-center shrink-0">
+                                    <div class="w-2 h-2 rounded-full bg-amber-400 pulse-dot-amber" style="animation-delay: 0.5s;"></div>
+                                </div>
+                                <div>
+                                    <div class="text-base font-semibold text-white mb-1">代理化执行机制</div>
+                                    <div class="text-sm text-amber-300 leading-relaxed font-light">智能代理通过模型可调用流水线机制直接调用算子，实现自动化数据处理。</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 gap-8">
+                            <div>
+                                <div class="text-5xl font-light tracking-tight text-white group-hover:text-amber-400 transition-colors counter counter-glow" data-target="100">0<span class="text-xl text-amber-400">+</span></div>
+                                <div class="text-xs text-amber-300 uppercase tracking-wider mt-2 font-light">标准算子</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-light tracking-tight text-white group-hover:text-amber-400 transition-colors counter counter-glow" data-target="5">0<span class="text-xl text-amber-400">类</span></div>
+                                <div class="text-xs text-amber-300 uppercase tracking-wider mt-2 font-light">数据源支持</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DataFlex 模块 -->
+                <div class="reveal-on-scroll delay-300 fly-in-right glass-morphism-dark rounded-3xl p-12 relative group hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 flowing-border flowing-border-emerald">
+                    <!-- 神经网络连接线效果 -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" style="overflow: visible;">
+                        <line x1="20%" y1="30%" x2="80%" y2="70%" stroke="#34d399" stroke-width="1" class="neural-line"/>
+                        <line x1="30%" y1="60%" x2="70%" y2="20%" stroke="#34d399" stroke-width="1" class="neural-line" style="animation-delay: 0.5s;"/>
+                        <line x1="50%" y1="10%" x2="50%" y2="90%" stroke="#34d399" stroke-width="1" class="neural-line" style="animation-delay: 1s;"/>
+                        <circle cx="20%" cy="30%" r="3" fill="#34d399" class="pulse-dot-emerald"/>
+                        <circle cx="80%" cy="70%" r="3" fill="#34d399" class="pulse-dot-emerald" style="animation-delay: 0.3s;"/>
+                        <circle cx="50%" cy="50%" r="4" fill="#34d399" class="pulse-dot-emerald" style="animation-delay: 0.6s;"/>
+                    </svg>
+
+                    <div class="absolute top-0 right-0 p-12">
+                        <iconify-icon icon="solar:cpu-linear" width="150" class="text-emerald-400 icon-float-reverse"></iconify-icon>
+                    </div>
+
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-emerald-300 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500">
+                                <iconify-icon icon="solar:cpu-linear" width="32" class="text-emerald-950"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl font-bold tracking-tight text-white" style="font-family: 'Noto Serif SC', serif;">数据灵活</h3>
+                                <p class="text-emerald-300 text-sm font-light">DataFlex Module</p>
+                            </div>
+                        </div>
+
+                        <p class="text-emerald-200 text-base mb-8 font-light leading-relaxed">交互式训练循环系统 · 与 LLaMA-Factory (61k+ Stars) 团队合作</p>
+
+                        <div class="space-y-6" id="dataflex-features">
+                            <div class="flex gap-4 items-start stagger-item">
+                                <div class="mt-1 w-8 h-8 rounded-full bg-emerald-400/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
+                                    <div class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot-emerald"></div>
+                                </div>
+                                <div>
+                                    <div class="text-base font-semibold text-white mb-1">统一输入输出接口</div>
+                                    <div class="text-sm text-emerald-300 leading-relaxed font-light">与DeepSpeed和LlamaFactory无缝兼容，简化集成流程。</div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 items-start stagger-item">
+                                <div class="mt-1 w-8 h-8 rounded-full bg-emerald-400/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
+                                    <div class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot-emerald" style="animation-delay: 0.5s;"></div>
+                                </div>
+                                <div>
+                                    <div class="text-base font-semibold text-white mb-1">动态选择机制</div>
+                                    <div class="text-sm text-emerald-300 leading-relaxed font-light">实时数据加权与课程学习，优化训练效果。</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 gap-8">
+                            <div>
+                                <div class="text-5xl font-light tracking-tight text-white group-hover:text-emerald-400 transition-colors counter-glow-emerald">+<span class="counter" data-target="20">0</span><span class="text-xl text-emerald-400">%</span></div>
+                                <div class="text-xs text-emerald-300 uppercase tracking-wider mt-2 font-light">数据准备效率</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-light tracking-tight text-white group-hover:text-emerald-400 transition-colors counter counter-glow-emerald" data-target="3">0<span class="text-xl text-emerald-400">类</span></div>
+                                <div class="text-xs text-emerald-300 uppercase tracking-wider mt-2 font-light">训练框架兼容</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成果与荣誉 -->
+    <section id="achievements" class="py-32 relative overflow-hidden" style="background: linear-gradient(180deg, #3b2f24 0%, #f8f7f4 100%);">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 reveal-on-scroll">
+                <span class="text-sm text-amber-400 font-light tracking-widest uppercase mb-4 block" style="font-family: 'EB Garamond', serif; font-style: italic;">Achievements</span>
+                <h2 class="text-5xl font-bold tracking-tight text-white mb-6" style="font-family: 'Noto Serif SC', serif;">成果与荣誉</h2>
+                <p class="text-xl text-amber-200 max-w-2xl mx-auto font-light">我们做了一些小工作</p>
+            </div>
+
+            <!-- 竞赛获奖 -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="reveal-on-scroll glass-morphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 group relative overflow-hidden border-2 border-amber-200/50 flowing-border-solution">
+                    <!-- 金色光晕 -->
+                    <div class="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-amber-400/20 blur-3xl group-hover:bg-amber-400/30 transition-colors duration-500"></div>
+                    <!-- 脉冲光点 -->
+                    <div class="absolute top-6 left-6 w-3 h-3 rounded-full bg-amber-400/50 pulse-dot-solution"></div>
+                    <!-- 奖杯装饰 -->
+                    <div class="absolute top-4 right-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <iconify-icon icon="solar:cup-star-bold" width="100" class="text-amber-900 icon-pulse"></iconify-icon>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-500 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <iconify-icon icon="solar:medal-ribbons-star-bold" width="24" class="text-white icon-glow"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-lg font-bold text-amber-950">ICML SeePhy 挑战赛</div>
+                                <div class="text-sm text-amber-700">国际机器学习顶会</div>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-bold text-amber-900 mb-2">第一名</div>
+                        <p class="text-sm text-amber-700 font-light">物理场景理解与推理任务</p>
+                    </div>
+                </div>
+
+                <div class="reveal-on-scroll delay-200 glass-morphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 group relative overflow-hidden border-2 border-amber-300/50 flowing-border-solution">
+                    <!-- 金色光晕 -->
+                    <div class="absolute -bottom-20 -left-20 w-40 h-40 rounded-full bg-amber-500/20 blur-3xl group-hover:bg-amber-500/30 transition-colors duration-500"></div>
+                    <!-- 脉冲光点 -->
+                    <div class="absolute top-6 left-6 w-3 h-3 rounded-full bg-amber-500/50 pulse-dot-solution" style="animation-delay: 0.3s;"></div>
+                    <!-- 奖杯装饰 -->
+                    <div class="absolute top-4 right-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <iconify-icon icon="solar:cup-star-bold" width="100" class="text-amber-900 icon-pulse" style="animation-delay: 0.2s;"></iconify-icon>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-amber-800 to-amber-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <iconify-icon icon="solar:medal-ribbons-star-bold" width="24" class="text-white icon-glow" style="animation-delay: 0.15s;"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-lg font-bold text-amber-950">智源 LIC 挑战赛</div>
+                                <div class="text-sm text-amber-700">复杂推理赛道</div>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-bold text-amber-900 mb-2">第一名</div>
+                        <p class="text-sm text-amber-700 font-light">大模型复杂推理能力评测</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 开源项目 -->
+            <div class="reveal-on-scroll mb-16">
+                <h3 class="text-2xl font-bold text-amber-950 mb-8 text-center" style="font-family: 'Noto Serif SC', serif;">开源生态</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <a href="https://github.com/opendatalab/MinerU" target="_blank" class="reveal-on-scroll glass-morphism rounded-2xl p-6 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden border border-amber-200/30 flowing-border-light">
+                        <div class="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-amber-400/10 blur-2xl group-hover:bg-amber-400/20 transition-colors"></div>
+                        <div class="absolute top-3 right-3 w-2 h-2 rounded-full bg-amber-400/40 pulse-dot-amber-light"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-3 mb-4">
+                                <iconify-icon icon="mdi:github" width="32" class="text-amber-900 icon-pulse"></iconify-icon>
+                                <div class="text-lg font-bold text-amber-950">MinerU</div>
+                            </div>
+                            <div class="text-3xl font-bold text-amber-900 mb-2">51k+ <span class="text-lg font-normal text-amber-700">Stars</span></div>
+                            <p class="text-sm text-amber-700 font-light">高质量数据解析系统，曾登顶 GitHub Trending</p>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/hiyouga/LLaMA-Factory" target="_blank" class="reveal-on-scroll delay-100 glass-morphism rounded-2xl p-6 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden border border-amber-200/30 flowing-border-light">
+                        <div class="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-amber-400/10 blur-2xl group-hover:bg-amber-400/20 transition-colors"></div>
+                        <div class="absolute top-3 right-3 w-2 h-2 rounded-full bg-amber-400/40 pulse-dot-amber-light" style="animation-delay: 0.2s;"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-3 mb-4">
+                                <iconify-icon icon="mdi:github" width="32" class="text-amber-900 icon-pulse" style="animation-delay: 0.1s;"></iconify-icon>
+                                <div class="text-lg font-bold text-amber-950">LLaMA-Factory</div>
+                            </div>
+                            <div class="text-3xl font-bold text-amber-900 mb-2">61k+ <span class="text-lg font-normal text-amber-700">Stars</span></div>
+                            <p class="text-sm text-amber-700 font-light">大模型微调框架，DataFlex 深度合作项目</p>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/OpenDCAI/DataFlow" target="_blank" class="reveal-on-scroll delay-200 glass-morphism rounded-2xl p-6 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden border-2 border-amber-400/50 flowing-border-solution">
+                        <div class="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-amber-500/15 blur-2xl group-hover:bg-amber-500/25 transition-colors"></div>
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2 py-1 text-xs bg-amber-100 text-amber-800 rounded-full font-medium">本项目</span>
+                        </div>
+                        <div class="absolute bottom-3 left-3 w-3 h-3 rounded-full bg-amber-400/50 pulse-dot-solution" style="animation-delay: 0.4s;"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-3 mb-4">
+                                <iconify-icon icon="mdi:github" width="32" class="text-amber-900 icon-glow"></iconify-icon>
+                                <div class="text-lg font-bold text-amber-950">DataFlow</div>
+                            </div>
+                            <div class="text-3xl font-bold text-amber-900 mb-2">2.8k+ <span class="text-lg font-normal text-amber-700">Stars</span></div>
+                            <p class="text-sm text-amber-700 font-light">本项目核心系统，大模型数据准备工具</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 代表性论文 - 垂直无限滚动 -->
+            <div class="reveal-on-scroll">
+                <h3 class="text-2xl font-bold text-amber-950 mb-8 text-center" style="font-family: 'Noto Serif SC', serif;">代表性论文</h3>
+
+                <!-- 垂直滚动容器 -->
+                <div class="relative h-[400px] overflow-hidden" style="mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);">
+                    <div class="papers-scroll-container" id="papers-scroll">
+                        <!-- 第一组论文 -->
+                        <div class="papers-group" id="papers-group-1"></div>
+                        <!-- 复制组用于无缝滚动 -->
+                        <div class="papers-group" id="papers-group-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 研究团队 - 无限滚动 -->
+    <section id="team" class="py-32 relative overflow-hidden" style="background: linear-gradient(180deg, #f8f7f4 0%, #ebe8e1 100%)">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal-on-scroll">
+                <span class="text-sm text-amber-700 font-light tracking-widest uppercase mb-4 block" style="font-family: 'EB Garamond', serif; font-style: italic;">Research Team</span>
+                <h2 class="text-5xl font-bold tracking-tight text-amber-950 mb-6" style="font-family: 'Noto Serif SC', serif;">研究团队</h2>
+                <p class="text-xl text-amber-800 max-w-2xl mx-auto font-light">中关村学院 · DCAI项目</p>
+            </div>
+
+            <!-- 首席研究员 -->
+            <div class="reveal-on-scroll glass-morphism rounded-3xl p-8 md:p-12 mb-16 flex flex-col md:flex-row gap-10 hover:shadow-2xl transition-all duration-500 group">
+                <div class="w-28 h-28 md:w-36 md:h-36 rounded-full bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center text-amber-900 text-3xl font-bold tracking-tighter shrink-0 overflow-hidden relative shadow-lg group-hover:scale-105 transition-transform duration-500">
+                    <span class="relative z-10">张</span>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-amber-200 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="flex-1">
+                    <div class="flex flex-wrap items-baseline gap-4 mb-4">
+                        <h3 class="text-3xl font-bold tracking-tight text-amber-950" style="font-family: 'Noto Serif SC', serif;">张文涛</h3>
+                        <span class="text-sm text-amber-700 font-light" style="font-family: 'EB Garamond', serif; font-style: italic;">首席研究员 · Principal Investigator</span>
+                    </div>
+                    <p class="text-amber-800 text-base font-light mb-6 leading-relaxed max-w-2xl">
+                        北京大学国际机器学习研究中心助理教授、研究员、博士生导师，曾任职于腾讯机器学习平台部、Apple AIML和Mila人工智能实验室。
+                        近5年发表CCF-A类论文100余篇（一作/通讯50+），Google Scholar引用7900余次。主持国家自然科学基金青年项目、重大研究计划项目。
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                         <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-amber-100 to-amber-50 text-amber-900 text-xs font-medium border border-amber-200 hover:scale-105 hover:shadow-md transition-all cursor-default">
+                            <iconify-icon icon="solar:cup-star-linear"></iconify-icon> WWW'22 最佳论文
+                         </span>
+                         <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-amber-100 to-amber-50 text-amber-900 text-xs font-medium border border-amber-200 hover:scale-105 hover:shadow-md transition-all cursor-default">
+                            <iconify-icon icon="solar:cup-star-linear"></iconify-icon> CIKM'24 最佳论文
+                         </span>
+                         <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full glass-morphism text-amber-800 text-xs font-medium hover:scale-105 hover:shadow-md transition-all cursor-default">
+                            <iconify-icon icon="solar:star-linear"></iconify-icon> MinerU (51k+ Stars)
+                         </span>
+                         <a href="https://zwt233.github.io/" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-900 text-white text-xs font-medium hover:bg-amber-800 hover:scale-105 transition-all">
+                            <iconify-icon icon="solar:link-linear"></iconify-icon> 学术主页
+                         </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 团队成员 - 无限滚动 -->
+            <div class="reveal-on-scroll mb-12">
+                <h3 class="text-2xl font-bold text-amber-950 mb-8 text-center" style="font-family: 'Noto Serif SC', serif;">博士研究生</h3>
+            </div>
+
+            <!-- 无限滚动容器 -->
+            <div class="relative overflow-hidden py-8" style="mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);">
+                <div class="infinite-scroll-container" id="team-scroll">
+                    <!-- 第一组卡片 -->
+                    <div class="flex gap-6 pr-6" id="team-cards-1"></div>
+                    <!-- 复制组用于无缝滚动 -->
+                    <div class="flex gap-6 pr-6" id="team-cards-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 加入我们 -->
+    <section id="join" class="py-32 relative overflow-hidden" style="background: linear-gradient(180deg, #ebe8e1 0%, #f8f7f4 100%);">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-20 reveal-on-scroll">
+                <span class="text-sm text-amber-700 font-light tracking-widest uppercase mb-4 block" style="font-family: 'EB Garamond', serif; font-style: italic;">Join Us</span>
+                <h2 class="text-5xl font-bold tracking-tight text-amber-950 mb-6" style="font-family: 'Noto Serif SC', serif;">定义下一代<br>数据工程</h2>
+                <p class="text-xl text-amber-800 max-w-2xl mx-auto font-light">诚邀对大模型数据准备充满热情的博士研究生加入</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+                <!-- 联系方式 - 无卡片 -->
+                <div class="reveal-on-scroll">
+                    <div class="flex items-center gap-3 mb-10">
+                        <div class="w-12 h-12 bg-gradient-to-br from-amber-900 to-amber-700 rounded-xl flex items-center justify-center shadow-lg">
+                            <iconify-icon icon="solar:letter-linear" width="24" class="text-white"></iconify-icon>
+                        </div>
+                        <div class="text-lg font-bold text-amber-950" style="font-family: 'Noto Serif SC', serif;">联系方式</div>
+                    </div>
+                    <div class="space-y-8 pl-2">
+                        <div class="flex items-center gap-5 group">
+                            <div class="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center text-amber-800 group-hover:scale-110 group-hover:bg-amber-200 transition-all duration-300">
+                                <iconify-icon icon="solar:mailbox-linear" width="26"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-xs text-amber-600 mb-1 tracking-wide">电子邮箱</div>
+                                <div class="text-lg font-medium text-amber-950">wentao.zhang@pku.edu.cn</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-5 group">
+                            <div class="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center text-amber-800 group-hover:scale-110 group-hover:bg-amber-200 transition-all duration-300">
+                                <iconify-icon icon="solar:phone-linear" width="26"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-xs text-amber-600 mb-1 tracking-wide">联系电话</div>
+                                <div class="text-lg font-medium text-amber-950">132-6958-5797</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-5 group">
+                            <div class="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center text-amber-800 group-hover:scale-110 group-hover:bg-amber-200 transition-all duration-300">
+                                <iconify-icon icon="solar:map-point-linear" width="26"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-xs text-amber-600 mb-1 tracking-wide">地址</div>
+                                <div class="text-lg font-medium text-amber-950">北京大学</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 研究方向 - 标签散落 -->
+                <div class="reveal-on-scroll delay-200">
+                    <div class="flex items-center gap-3 mb-10">
+                        <div class="w-12 h-12 bg-gradient-to-br from-amber-800 to-amber-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <iconify-icon icon="solar:compass-linear" width="24" class="text-white"></iconify-icon>
+                        </div>
+                        <div class="text-lg font-bold text-amber-950" style="font-family: 'Noto Serif SC', serif;">开放研究方向</div>
+                    </div>
+                    <div class="flex flex-wrap gap-4 pl-2">
+                        <span class="px-6 py-3 bg-amber-900 text-amber-100 rounded-full text-base font-medium hover:scale-105 hover:bg-amber-800 transition-all duration-300 cursor-default flex items-center gap-2">
+                            <iconify-icon icon="solar:document-text-linear" width="18"></iconify-icon>
+                            高质量数据解析
+                        </span>
+                        <span class="px-6 py-3 bg-amber-800 text-amber-100 rounded-full text-base font-medium hover:scale-105 hover:bg-amber-700 transition-all duration-300 cursor-default flex items-center gap-2">
+                            <iconify-icon icon="solar:chat-round-dots-linear" width="18"></iconify-icon>
+                            思维链数据合成
+                        </span>
+                        <span class="px-6 py-3 bg-amber-700 text-amber-100 rounded-full text-base font-medium hover:scale-105 hover:bg-amber-600 transition-all duration-300 cursor-default flex items-center gap-2">
+                            <iconify-icon icon="solar:gallery-wide-linear" width="18"></iconify-icon>
+                            多模态数据治理
+                        </span>
+                        <span class="px-6 py-3 bg-amber-600 text-white rounded-full text-base font-medium hover:scale-105 hover:bg-amber-500 transition-all duration-300 cursor-default flex items-center gap-2">
+                            <iconify-icon icon="solar:cpu-bolt-linear" width="18"></iconify-icon>
+                            代理化数据系统
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 加入按钮 -->
+            <div class="text-center mt-16 reveal-on-scroll delay-300">
+                <a href="mailto:wentao.zhang@pku.edu.cn" class="magnetic inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-amber-900 to-amber-800 text-white text-lg font-medium rounded-full hover:from-amber-800 hover:to-amber-700 transition-all duration-300 shadow-2xl hover:shadow-amber-900/30 hover:scale-105">
+                    <iconify-icon icon="solar:pen-new-square-linear" width="24"></iconify-icon>
+                    <span>发送申请邮件</span>
+                    <iconify-icon icon="solar:arrow-right-linear" width="20" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-16 border-t border-amber-200/50 relative" style="background: linear-gradient(180deg, #f8f7f4 0%, #ebe8e1 100%);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-4 group cursor-default">
+                    <div class="w-12 h-12 bg-gradient-to-br from-amber-900 to-amber-700 rounded-xl text-white flex items-center justify-center text-xs font-bold group-hover:rotate-12 transition-transform duration-500 shadow-lg">
+                        DCAI
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-amber-950">大模型数据准备系统</div>
+                        <div class="text-xs text-amber-700">© 2026 北京中关村学院</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-sm font-medium text-amber-800">
+                    <a href="#dilemma" class="hover:text-amber-950 transition-colors">研究困境</a>
+                    <a href="#core" class="hover:text-amber-950 transition-colors">核心架构</a>
+                    <a href="#achievements" class="hover:text-amber-950 transition-colors">成果荣誉</a>
+                    <a href="#team" class="hover:text-amber-950 transition-colors">研究团队</a>
+                    <a href="#join" class="hover:text-amber-950 transition-colors">加入我们</a>
+                    <a href="https://zwt233.github.io/" target="_blank" class="hover:text-amber-950 transition-colors flex items-center gap-1">
+                        学术主页
+                        <iconify-icon icon="solar:arrow-right-up-linear" width="14"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 团队成员数据
+        const students = [
+            {name: "梁昊", nameEn: "Hao Liang", school: "北京大学", degree: "博士研究生", color: "from-emerald-400 to-emerald-300", highlight: "DataFlow 项目负责人"},
+            {name: "杨一赫", nameEn: "Yihe Yang", school: "华东师范大学", degree: "博士研究生", color: "from-amber-400 to-amber-300", highlight: "Agent运行时与人机协同"},
+            {name: "朱昊东", nameEn: "Haodong Zhu", school: "北京航空航天大学", degree: "博士研究生", color: "from-indigo-400 to-indigo-300", highlight: "大模型训练/推理加速"},
+            {name: "郭廷宇", nameEn: "Tingyu Guo", school: "北京航空航天大学", degree: "博士研究生", color: "from-rose-400 to-rose-300", highlight: "自然语言处理"},
+            {name: "任杨杨", nameEn: "Yangyang Ren", school: "北京航空航天大学", degree: "博士研究生", color: "from-teal-400 to-teal-300", highlight: "大模型训练/推理加速"},
+            {name: "陈铭锐", nameEn: "Mingrui Chen", school: "中国科学院大学", degree: "博士研究生", color: "from-blue-400 to-blue-300", highlight: "多模态大模型"},
+            {name: "韩心悦", nameEn: "Xinyue Han", school: "华中科技大学", degree: "博士研究生", color: "from-violet-400 to-violet-300", highlight: "大语言模型"},
+            {name: "潘禹辰", nameEn: "Yuchen Pan", school: "华东师范大学", degree: "博士研究生", color: "from-cyan-400 to-cyan-300", highlight: "大模型数据与Agent"},
+        ];
+
+        // 生成团队卡片HTML
+        function generateTeamCards() {
+            return students.map((s, i) => `
+                <div class="flip-card w-64 h-80 shrink-0">
+                    <div class="flip-card-inner">
+                        <!-- 正面 -->
+                        <div class="flip-card-front glass-morphism rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br ${s.color} flex items-center justify-center text-white text-2xl font-bold mb-4 shadow-lg">
+                                ${s.name.charAt(0)}
+                            </div>
+                            <div class="text-xl font-bold text-amber-950 mb-1" style="font-family: 'Noto Serif SC', serif;">${s.name}</div>
+                            <div class="text-sm text-amber-700 mb-3">${s.nameEn}</div>
+                            <div class="text-xs text-amber-600 px-3 py-1 rounded-full glass-morphism">${s.school}</div>
+                        </div>
+                        <!-- 背面 -->
+                        <div class="flip-card-back glass-morphism-dark rounded-3xl p-6 flex flex-col items-center justify-center text-center">
+                            <iconify-icon icon="solar:square-academic-cap-linear" width="48" class="text-amber-400 mb-4"></iconify-icon>
+                            <div class="text-lg font-bold text-white mb-2">${s.name}</div>
+                            <div class="text-sm text-amber-300 mb-2">${s.degree}</div>
+                            <div class="text-xs text-amber-400/80 mb-3">${s.school}</div>
+                            <div class="text-xs text-emerald-300 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-400/30">${s.highlight}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 论文数据
+        const papers = [
+            { venue: "KDD 2026", title: "Let's Verify Math Questions Step by Step", desc: "数学问题逐步验证方法研究", link: "https://arxiv.org/abs/2505.13903" },
+            { venue: "WWW 2026", title: "LoVR: A Benchmark for Long Video Retrieval in Multimodal Contexts", desc: "多模态长视频检索基准", link: "https://arxiv.org/abs/2505.13928" },
+            { venue: "NeurIPS 2025", title: "BRACE: A Benchmark for Robust Audio Caption Quality Evaluation", desc: "音频描述质量评估基准", link: "https://arxiv.org/abs/2512.10403" },
+            { venue: "ACL 2025", title: "MM-Verify: Enhancing Multimodal Reasoning with Chain-of-Thought Verification", desc: "多模态推理链式验证增强", link: "https://arxiv.org/abs/2502.13383" },
+            { venue: "ACL 2025", title: "Efficient Pretraining Data Selection for Language Models via Multi-Actor Collaboration", desc: "多智能体协作的高效预训练数据选择", link: "https://arxiv.org/abs/2410.08102" },
+            { venue: "ACM MM 2025", title: "MathScape: Benchmarking Multimodal Large Language Models in Real-World Mathematical Contexts", desc: "真实数学场景多模态大模型基准", link: "https://arxiv.org/abs/2408.07543" },
+            { venue: "ACM MM 2025", title: "SynthVLM: Towards High-Quality and Efficient Synthesis of Image-Caption Datasets", desc: "高质量图文数据集合成", link: "https://arxiv.org/abs/2407.20756" },
+            { venue: "ICDE 2025", title: "Training Data Distribution Estimation for Optimized Pre-training Data Management", desc: "预训练数据分布估计与优化管理", link: null },
+        ];
+
+        // 生成论文卡片HTML
+        function generatePaperCards() {
+            return papers.map(p => {
+                const content = `
+                    <div class="flex items-start gap-4">
+                        <span class="px-3 py-1 bg-amber-900 text-white text-xs font-medium rounded-full shrink-0 group-hover:bg-amber-800 transition-colors">${p.venue}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-base font-medium text-amber-950 mb-1 group-hover:text-amber-800 transition-colors">${p.title}</div>
+                            <div class="text-sm text-amber-700 font-light">${p.desc}</div>
+                        </div>
+                        ${p.link ? '<iconify-icon icon="solar:link-linear" class="text-amber-400 group-hover:text-amber-600 transition-colors shrink-0"></iconify-icon>' : ''}
+                    </div>
+                `;
+                if (p.link) {
+                    return `<a href="${p.link}" target="_blank" class="glass-morphism rounded-2xl p-5 hover:shadow-lg transition-all duration-300 cursor-pointer group block hover:-translate-y-0.5">${content}</a>`;
+                }
+                return `<div class="glass-morphism rounded-2xl p-5 hover:shadow-lg transition-all duration-300 cursor-default group">${content}</div>`;
+            }).join('');
+        }
+
+        // 初始化论文滚动
+        document.getElementById('papers-group-1').innerHTML = generatePaperCards();
+        document.getElementById('papers-group-2').innerHTML = generatePaperCards();
+
+        // 初始化团队卡片滚动
+        document.getElementById('team-cards-1').innerHTML = generateTeamCards();
+        document.getElementById('team-cards-2').innerHTML = generateTeamCards();
+
+        // 1. 滚动显示观察器
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // 2. 标题逐字动画
+        const mainTitle = document.getElementById('main-title');
+        const subTitle = document.getElementById('sub-title');
+        const mainText = '大模型数据准备系统';
+        const subText = 'Natural Language Driven Data Engineering';
+
+        function animateTitle(element, text, baseDelay) {
+            text.split('').forEach((char, i) => {
+                const span = document.createElement('span');
+                span.textContent = char === ' ' ? '\u00A0' : char;
+                span.className = 'char-animate';
+                span.style.animationDelay = `${baseDelay + i * 0.08}s`;
+                element.appendChild(span);
+            });
+        }
+
+        setTimeout(() => animateTitle(mainTitle, mainText, 0.5), 100);
+        setTimeout(() => animateTitle(subTitle, subText, 0.8), 100);
+
+        // 3. 打字机效果
+        const typewriterElement = document.getElementById('typewriter-demo');
+        const typewriterText = '"请清洗这个PDF数据集..."';
+        let typeIndex = 0;
+
+        function typeWriter() {
+            if (typeIndex < typewriterText.length) {
+                typewriterElement.textContent += typewriterText.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeWriter, 80 + Math.random() * 60);
+            } else {
+                setTimeout(() => {
+                    typewriterElement.textContent = '';
+                    typeIndex = 0;
+                    typeWriter();
+                }, 3000);
+            }
+        }
+
+        setTimeout(typeWriter, 2000);
+
+        // 4. 数字计数器动画 (带弹跳效果)
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.dataset.target);
+                    let current = 0;
+                    const increment = target / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                            // 添加弹跳动画
+                            counter.classList.add('counter-bounce');
+                        }
+                        counter.textContent = Math.floor(current);
+                    }, 30);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // 4.5 列表项交错动画触发
+        const staggerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const items = entry.target.querySelectorAll('.stagger-item');
+                    items.forEach((item, index) => {
+                        item.style.animationDelay = `${index * 0.15}s`;
+                        item.style.animationPlayState = 'running';
+                    });
+                    staggerObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('#dataflow-features, #dataflex-features').forEach(el => {
+            staggerObserver.observe(el);
+        });
+
+        // 5. 自定义光标
+        const cursorGlow = document.getElementById('cursor-glow');
+        const cursorTrail = document.getElementById('cursor-trail');
+
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.opacity = '1';
+            cursorGlow.style.left = e.clientX - 10 + 'px';
+            cursorGlow.style.top = e.clientY - 10 + 'px';
+
+            setTimeout(() => {
+                cursorTrail.style.left = e.clientX - 4 + 'px';
+                cursorTrail.style.top = e.clientY - 4 + 'px';
+            }, 100);
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursorGlow.style.opacity = '0';
+        });
+
+        // 6. 进度指示器
+        const progressBar = document.getElementById('progress-bar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            progressBar.style.transform = `scaleX(${scrollPercent})`;
+        });
+
+        // 7. 粒子背景
+        const particlesContainer = document.getElementById('particles-container');
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 100 + 50 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = 15 + Math.random() * 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // 8. 磁吸按钮效果
+        document.querySelectorAll('.magnetic').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.05)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0) scale(1)';
+            });
+        });
+
+        // 9. 视差滚动效果
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            document.querySelectorAll('.parallax').forEach(el => {
+                const speed = el.dataset.speed || 0.5;
+                el.style.transform = `translateY(${scrollY * speed}px)`;
+            });
+        });
+
+        // 10. 点击涟漪效果
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = e.clientX - 50 + 'px';
+            ripple.style.top = e.clientY - 50 + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 800);
+        });
+
+    </script>
+
+</body></html>
